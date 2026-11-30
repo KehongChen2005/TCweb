@@ -425,3 +425,14 @@ details[open] summary > span { transform: rotate(45deg); }
 
 .compact-project-top { justify-content:flex-start; flex-wrap:wrap; }
 .project-date { margin-left:auto; color:var(--muted); font-size:.85rem; font-weight:600; }
+
+/* Featured SURE above two equal project cards. */
+.project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.project-card { position:relative; }
+.compact-project { padding-top:62px; }
+.project-card .project-date { position:absolute; top:22px; right:28px; margin:0; color:var(--text); font-size:.85rem; font-weight:700; line-height:1.5; }
+.featured-copy { padding-top:62px; }
+@media(max-width:600px) {
+  .project-grid { grid-template-columns:minmax(0,1fr); }
+  .project-card .project-date { right:22px; top:20px; }
+}
