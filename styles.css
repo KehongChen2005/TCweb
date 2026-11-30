@@ -357,3 +357,39 @@ details[open] summary > span { transform: rotate(45deg); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* A small glass aquarium, assembled from planes in real CSS 3D space. */
+.hero-topline { display:flex; align-items:center; gap:clamp(20px,4vw,64px); }
+.clock-widget { flex:0 0 auto; }
+.aquarium-scene { width:210px; height:132px; flex:0 1 210px; perspective:700px; margin-top:-8px; }
+.aquarium-3d { position:relative; width:180px; height:105px; margin:14px 0 0 5px; transform-style:preserve-3d; transform:rotateX(-12deg) rotateY(-23deg); }
+.tank-front,.tank-back,.tank-side,.tank-floor,.tank-water { position:absolute; box-sizing:border-box; border:1px solid rgba(177,223,226,.46); }
+.tank-front { inset:0; transform:translateZ(29px); border-radius:3px 3px 7px 7px; background:linear-gradient(110deg,rgba(212,247,255,.12),transparent 32%,transparent 74%,rgba(212,247,255,.07)); box-shadow:inset 3px 0 0 #d0f4ff0a,0 10px 14px #0004; pointer-events:none; }
+.tank-back { inset:0; transform:translateZ(-29px); background:rgba(31,100,117,.22); border-radius:3px 3px 7px 7px; }
+.tank-side { right:-29px; top:0; width:58px; height:105px; transform:rotateY(90deg); background:rgba(90,161,175,.16); }
+.tank-floor { left:0; top:76px; width:180px; height:58px; transform:rotateX(90deg); background:#777064; box-shadow:inset 0 0 20px #283c37; }
+.tank-water { left:0; top:-15px; width:180px; height:58px; transform:rotateX(90deg); background:rgba(85,176,190,.24); overflow:hidden; }
+.tank-water span { position:absolute; inset:8px 30px; border:1px solid #b8edf36b; border-radius:50%; animation:water-ripple 4s linear infinite; }
+.tank-water span:nth-child(2) { animation-delay:-1.3s; }
+.tank-water span:nth-child(3) { animation-delay:-2.6s; }
+.tank-habitat { position:absolute; inset:13px 3px 4px; transform:translateZ(2px); overflow:hidden; background:rgba(36,118,133,.12); }
+.aquarium-fish { position:absolute; left:0; width:38px; height:22px; color:#eeb77a; animation:fish-swim 13s linear infinite; will-change:transform; }
+.aquarium-fish svg { width:100%; height:100%; overflow:visible; }
+.fish-tail { transform-box:fill-box; transform-origin:right center; animation:tail-beat .65s ease-in-out infinite alternate; }
+.fish-0 { top:19px; }
+.fish-1 { top:43px; width:30px; color:#86cbd2; animation-duration:17s; animation-delay:-8s; opacity:.85; }
+.fish-2 { top:8px; width:24px; color:#e6d49b; animation-duration:21s; animation-delay:-13s; opacity:.7; }
+.aquatic-plant { position:absolute; bottom:0; width:5px; height:var(--plant-height); background:#5c9272; border-radius:100% 40% 0 0; transform-origin:50% 100%; animation:plant-sway 3.8s ease-in-out var(--plant-delay) infinite alternate; }
+.plant-0 { left:14px; }.plant-1 { left:32px; }.plant-2 { right:17px; }.plant-3 { right:30px; }
+.aquatic-plant i { position:absolute; width:17px; height:8px; background:#6fa683; border-radius:90% 0 90% 0; left:1px; top:20%; transform:rotate(-28deg); }
+.aquatic-plant i:nth-child(2) { top:38%; left:-13px; transform:rotate(20deg); background:#477d67; }
+.aquatic-plant i:nth-child(3) { top:55%; }.aquatic-plant i:nth-child(4) { top:73%; left:-13px; transform:rotate(20deg); }.aquatic-plant i:nth-child(5) { top:0; width:6px; height:16px; }
+.tank-rock { position:absolute; bottom:-3px; background:#7e8179; border-radius:60% 40% 20% 30%; box-shadow:inset -8px -4px 0 #0003; }.rock-one { left:43px; width:25px; height:15px; }.rock-two { right:32px; width:16px; height:10px; }
+.tank-bubbles { position:absolute; bottom:0; right:48px; }.tank-bubbles i { position:absolute; width:4px; height:4px; border:1px solid #c1eaf175; border-radius:50%; animation:bubble-rise 5s linear infinite; }.tank-bubbles i:nth-child(2) { left:7px; animation-delay:-1.8s; }.tank-bubbles i:nth-child(3) { left:-3px; animation-delay:-3.4s; width:3px; height:3px; }
+@keyframes fish-swim { 0% { transform:translate(8px,0) scaleX(1); } 23% { transform:translate(70px,5px) scaleX(1); } 47% { transform:translate(124px,0) scaleX(1); } 50% { transform:translate(124px,0) scaleX(-1); } 73% { transform:translate(60px,-5px) scaleX(-1); } 97% { transform:translate(8px,0) scaleX(-1); } 100% { transform:translate(8px,0) scaleX(1); } }
+@keyframes tail-beat { from { transform:scaleX(.6); } to { transform:scaleX(1); } }
+@keyframes plant-sway { from { transform:skewX(-7deg) rotate(-4deg); } to { transform:skewX(9deg) rotate(6deg); } }
+@keyframes water-ripple { from { transform:scale(.25) translateX(-12px); opacity:.8; } to { transform:scale(1.8) translateX(10px); opacity:0; } }
+@keyframes bubble-rise { 0% { transform:translate(0,0); opacity:0; } 15% { opacity:.7; } 100% { transform:translate(5px,-80px); opacity:0; } }
+@media(max-width:480px) { .hero-topline { gap:12px; }.aquarium-scene { width:150px; flex-basis:150px; height:112px; }.aquarium-3d { transform:scale(.76) rotateX(-12deg) rotateY(-23deg); transform-origin:left center; }.clock-time { font-size:2.5rem; } }
+@media(prefers-reduced-motion:reduce) { .aquarium-scene *, .aquarium-scene *::before { animation:none!important; }.fish-0 { transform:translateX(65px); }.fish-1 { transform:translateX(100px) scaleX(-1); }.fish-2 { transform:translateX(28px); } }
