@@ -29,6 +29,23 @@
     const hour = Number(value('hour'));
     greeting.textContent = hour < 12 ? 'Good morning,' : hour < 18 ? 'Good afternoon,' : 'Good evening,';
   }
+  async function resolveVisitorTimeZone() {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 4000);
+    try {
+      const response = await fetch('https://ipwho.is/', { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!response.ok) return;
+      const data = await response.json();
+      const zone = data.success !== false && data.timezone?.id;
+      if (typeof zone !== 'string') return;
+      new Intl.DateTimeFormat('en-GB', { timeZone: zone }).format();
+      visitorTimeZone = zone;
+      timeSource = 'IP-based time zone';
+      updateClock();
+    } catch { /* Keep browser-local time if the lookup is unavailable. */ }
+    finally { window.clearTimeout(timeout); }
+  }
+  resolveVisitorTimeZone();
   updateClock();
   window.setInterval(updateClock, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
