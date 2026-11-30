@@ -8,16 +8,25 @@
   const hoursMinutes = document.querySelector('#clock-hours-minutes');
   const seconds = document.querySelector('#clock-seconds');
   const greeting = document.querySelector('#clock-greeting');
-  const clockFormatter = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const timezoneLabel = document.querySelector('#clock-timezone');
+  let visitorTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  let timeSource = 'Browser time zone';
   function updateClock() {
     const now = new Date();
-    const currentSeconds = String(now.getSeconds()).padStart(2, '0');
-    const currentHoursMinutes = clockFormatter.format(now);
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: visitorTimeZone, hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hourCycle: 'h23', timeZoneName: 'short'
+    }).formatToParts(now);
+    const value = type => parts.find(part => part.type === type)?.value || '';
+    const currentHoursMinutes = `${value('hour')}:${value('minute')}`;
     hoursMinutes.textContent = currentHoursMinutes;
-    seconds.textContent = currentSeconds;
+    seconds.textContent = value('second');
+    const zoneName = value('timeZoneName') || visitorTimeZone;
+    timezoneLabel.textContent = `(${zoneName})`;
+    timezoneLabel.title = `${visitorTimeZone} · ${timeSource}`;
     clock.dateTime = now.toISOString();
-    clock.setAttribute('aria-label', `Local time ${currentHoursMinutes}:${currentSeconds}`);
-    const hour = now.getHours();
+    clock.setAttribute('aria-label', `Local time ${currentHoursMinutes}:${value('second')} ${zoneName}`);
+    const hour = Number(value('hour'));
     greeting.textContent = hour < 12 ? 'Good morning,' : hour < 18 ? 'Good afternoon,' : 'Good evening,';
   }
   updateClock();
