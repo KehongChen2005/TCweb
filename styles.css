@@ -419,3 +419,9 @@ details[open] summary > span { transform: rotate(45deg); }
 .clock-display { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 9px; }
 .clock-timezone { color:var(--muted); font-size:.7rem; line-height:1.5; white-space:nowrap; letter-spacing:0; }
 .clock-widget { flex:0 1 auto; min-width:0; }
+
+/* Stack research projects in reading order on every screen. */
+.project-grid { grid-template-columns:minmax(0,1fr); }
+
+.compact-project-top { justify-content:flex-start; flex-wrap:wrap; }
+.project-date { margin-left:auto; color:var(--muted); font-size:.85rem; font-weight:600; }
