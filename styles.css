@@ -436,3 +436,9 @@ details[open] summary > span { transform: rotate(45deg); }
   .project-grid { grid-template-columns:minmax(0,1fr); }
   .project-card .project-date { right:22px; top:20px; }
 }
+
+.tbreaker-overview { display:grid; grid-template-columns:minmax(110px,40%) minmax(0,1fr); align-items:start; gap:16px; margin:10px 0 14px; }
+.tbreaker-document img { display:block; width:100%; height:auto; border-radius:5px; }
+.tbreaker-document .text-link { display:block; margin-top:6px; font-size:.75rem; line-height:1.5; }
+.tbreaker-overview > p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.65; }
+@media(max-width:380px) { .tbreaker-overview { gap:12px; grid-template-columns:105px minmax(0,1fr); } }
