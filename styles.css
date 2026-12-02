@@ -515,3 +515,6 @@ details[open] summary > span { transform: rotate(45deg); }
   #gmm-xgboost-project { padding-top:58px; }
   #gmm-xgboost-project .ai-report-preview { margin-top:0; }
 }
+
+.classification-tag { display:inline-flex; align-items:center; gap:7px; }
+.classification-tag svg { width:16px; height:16px; stroke-width:1.4; }
