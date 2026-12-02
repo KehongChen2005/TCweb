@@ -50,6 +50,23 @@
   window.setInterval(updateClock, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
 
+  function setupNews() {
+    const section = document.querySelector('#news');
+    const list = document.querySelector('#news-list');
+    const toggle = document.querySelector('.news-toggle');
+    if (!section || !list || !toggle) return;
+    const dateOf = item => Date.parse(item.querySelector('time')?.getAttribute('datetime') || '') || 0;
+    [...list.children].sort((a, b) => dateOf(b) - dateOf(a)).forEach(item => list.appendChild(item));
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expanded = section.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.querySelector('.news-toggle-label').textContent = expanded ? 'Show less' : 'Show all';
+      toggle.querySelector('.news-toggle-icon').textContent = expanded ? '−' : '+';
+    });
+  }
+  setupNews();
+
   function closeMenu() {
     nav.classList.remove('is-open');
     menuButton.setAttribute('aria-expanded', 'false');

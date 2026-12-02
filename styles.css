@@ -483,3 +483,11 @@ details[open] summary > span { transform: rotate(45deg); }
 .news-list { list-style:none; padding:0; margin:14px 0 0; }
 .news-list li { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 20px; color:#fff; font-size:.9rem; line-height:1.7; }
 .news-list time { color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
+
+.news-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.news-toggle { display:inline-flex; align-items:center; gap:9px; padding:5px 0 5px 10px; border:0; background:transparent; color:var(--accent); font:500 .75rem/1.5 var(--sans); cursor:pointer; }
+.news-toggle[hidden] { display:none; }
+.news-toggle:hover { color:var(--accent-hover); }
+.news-toggle-icon { width:15px; text-align:center; font-size:1rem; }
+.news-section:not(.is-expanded) .news-list li:not(:first-child) { display:none; }
+.news-list li + li { margin-top:8px; }
