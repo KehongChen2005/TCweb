@@ -518,3 +518,18 @@ details[open] summary > span { transform: rotate(45deg); }
 
 .classification-tag { display:inline-flex; align-items:center; gap:7px; }
 .classification-tag svg { width:16px; height:16px; stroke-width:1.4; }
+
+/* Larger, consistent document previews across all project cards. */
+.ai-project { grid-template-columns:minmax(0,1fr) 230px; gap:30px; }
+.ai-project .ai-report-preview,.ai-project .sst-schematic { width:100%; max-width:230px; }
+@media(max-width:800px) {
+  .ai-project { grid-template-columns:minmax(0,1fr) 190px; gap:22px; }
+  .ai-project .ai-report-preview,.ai-project .sst-schematic { max-width:190px; }
+}
+@media(max-width:600px) {
+  .ai-project { grid-template-columns:minmax(0,1fr) 150px; gap:18px; }
+  .ai-project .ai-report-preview,.ai-project .sst-schematic { max-width:150px; }
+}
+@media(max-width:430px) {
+  .ai-project .ai-report-preview,.ai-project .sst-schematic { width:180px; max-width:100%; }
+}
