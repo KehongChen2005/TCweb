@@ -491,3 +491,27 @@ details[open] summary > span { transform: rotate(45deg); }
 .news-toggle-icon { width:15px; text-align:center; font-size:1rem; }
 .news-section:not(.is-expanded) .news-list li:not(:first-child) { display:none; }
 .news-list li + li { margin-top:8px; }
+
+/* The same text-left / document-right card structure across all projects. */
+.power-project-list { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }
+.power-project-preview { margin-top:35px; }
+.power-project .power-advisor { margin-top:12px; font-size:.85rem; line-height:1.6; }
+.power-project .project-keywords { margin-top:12px; }
+.power-project .ai-project-links { margin-top:12px; }
+.power-project details { margin-top:14px; }
+.sst-schematic { width:158px; padding:12px 0; color:#a17e6d; text-align:center; }
+.sst-schematic svg { display:block; width:100%; height:auto; stroke-width:1.5; }
+.sst-schematic span { display:block; margin-top:7px; color:var(--muted); font-size:.7rem; line-height:1.5; }
+@media(max-width:600px) {
+  .power-project { padding-top:58px; }
+  .power-project-preview { width:104px; margin-top:0; }
+}
+@media(max-width:430px) {
+  .power-project-preview { width:110px; }
+}
+
+#gmm-xgboost-project .ai-report-preview { margin-top:35px; }
+@media(max-width:600px) {
+  #gmm-xgboost-project { padding-top:58px; }
+  #gmm-xgboost-project .ai-report-preview { margin-top:0; }
+}
